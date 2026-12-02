@@ -64,15 +64,19 @@ fi
 # Manifest immer CR-bereinigt lesen: ein Manifest mit CRLF (z. B. nach Lauf aus
 # PowerShell heraus) laesst comm alle Zeilen als "abweichend" sehen und loescht
 # sonst den ganzen Server-Bestand (passiert 2026-11-04).
+# Hash-Strip: sha256sum trennt mit 2 Zeichen (Space + Space/*). Das alte
+# Pattern (hash + 1 Space + optional *) liess ein fuehrendes Leerzeichen im
+# Pfad, curl brach mit "URL bad format" ab (2026-12-02, erster echter
+# inkrementeller Upload auf srv1). Darum fix 66 Zeichen strippen.
 MAN_CLEAN="$(mktemp)"; trap 'rm -f "$NEW" "$UPLOAD" "$DELS" "$MAN_CLEAN"' EXIT
 [ -f "$MANIFEST" ] && tr -d '\r' < "$MANIFEST" > "$MAN_CLEAN" || : > "$MAN_CLEAN"
 if [ -s "$MAN_CLEAN" ] && [ "$MODE" != "--full" ]; then
-  comm -23 "$NEW" <(sort "$MAN_CLEAN") | sed 's/^[0-9a-f]\{64\} \*\{0,1\}//' > "$UPLOAD"
+  comm -23 "$NEW" <(sort "$MAN_CLEAN") | sed 's/^.\{66\}//' > "$UPLOAD"
   # Geloeschte Dateien: Pfad in Manifest, aber nicht mehr im Build
-  comm -13 <(sed 's/^[0-9a-f]\{64\} \*\{0,1\}//' "$NEW" | sort) \
-           <(sed 's/^[0-9a-f]\{64\} \*\{0,1\}//' "$MAN_CLEAN" | sort) > "$DELS"
+  comm -13 <(sed 's/^.\{66\}//' "$NEW" | sort) \
+           <(sed 's/^.\{66\}//' "$MAN_CLEAN" | sort) > "$DELS"
 else
-  sed 's/^[0-9a-f]\{64\} \*\{0,1\}//' "$NEW" > "$UPLOAD"
+  sed 's/^.\{66\}//' "$NEW" > "$UPLOAD"
   : > "$DELS"
 fi
 
