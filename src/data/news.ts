@@ -28,10 +28,6 @@ export const news: NewsItem[] = [
       "Was die KI in zehn Minuten nicht liefert: Nutzerführung und Design statt Fancy-Zeugs, das nichts bringt. Texte, die sagen, welches Problem du löst, statt viel Inhalt ohne Aussage. Bilder aus einem geplanten Fotoshooting statt Stockfotos, die irgendwo reingekippt werden. SPAM-Schutz beim Kontaktformular, rechtliche Seiten und Anbindungen wie Newsletter und E-Mail. Und der Feinschliff bis ins Detail: Akkordeons, Buttons, passende Schriften, Iconset, Barrierefreiheit.",
       "Wir nutzen KI selbst, täglich und gerne. Sie macht uns schneller. Die Arbeit bis zur Qualität nimmt sie uns nicht ab.",
     ],
-    gallery: [
-      "/news/gueti-frag-10-minuten-website-2.jpg",
-      "/news/gueti-frag-10-minuten-website-3.jpg",
-    ],
   },
   {
     title: "100pro Openair, Auftritt 2026",
