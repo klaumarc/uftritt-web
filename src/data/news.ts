@@ -14,6 +14,19 @@ export interface NewsItem {
 // Reihenfolge: neueste zuerst. Nur Originaltexte, keine KI-Platzhalter.
 export const news: NewsItem[] = [
   {
+    title: "EHC Wetzikon, Website",
+    slug: "ehc-wetzikon-website",
+    category: "Agentur",
+    date: "Dezember 2026",
+    image: "/news/ehc-wetzikon-website.jpg",
+    excerpt:
+      "Für den Eishockey-Club Wetzikon haben wir eine neue Website mit rund 50 Unterseiten gebaut: zuerst als klickbarer Prototyp in Figma abgestimmt, dann in...",
+    body: [
+      "Für den Eishockey-Club Wetzikon haben wir eine neue Website mit rund 50 Unterseiten gebaut: zuerst als klickbarer Prototyp in Figma abgestimmt, dann in Webflow umgesetzt. Spielpläne, Resultate und Tabellen aller Teams kommen live aus der eigens entwickelten Schnittstelle zu Swiss Ice Hockey.",
+      "Schau rein: www.ehcw.ch",
+    ],
+  },
+  {
     title: "Gueti Frag, 10-Minuten-Website",
     slug: "gueti-frag-10-minuten-website",
     category: "Agentur",
