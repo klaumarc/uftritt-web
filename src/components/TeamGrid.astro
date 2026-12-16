@@ -29,7 +29,7 @@ const { carousel = false } = Astro.props;
           >
             <span class="team-photo">
               <picture>
-                {srcset && <source type="image/webp" srcset={srcset} sizes="(max-width: 640px) 75vw, 320px" />}
+                {srcset && <source type="image/webp" srcset={srcset} sizes="(max-width: 540px) 80vw, (max-width: 760px) 45vw, (max-width: 1100px) 30vw, 220px" />}
                 <img src={m.photo} alt={m.name} loading="lazy" />
               </picture>
               <span class="team-caption">
@@ -434,6 +434,10 @@ const { carousel = false } = Astro.props;
   // ---------- Karussell mit Endlos-Loop (nur Startseite, nur Mobile) ----------
   const carousel = document.querySelector<HTMLElement>(".team-track.is-carousel");
   const teamSlider = document.querySelector<HTMLElement>(".team-slider.is-carousel");
+  // Init in die Idle-Phase legen: die Vermessung (scrollWidth/getComputedStyle)
+  // und das Klonen erzwingen Layout mitten im LCP-Fenster (PSI-Befund 2026-12-02).
+  // Visuell identisch — das Karussell steht ohnehin erst nach dem Hero im Viewport.
+  const initCarousel = () => {
   if (carousel) {
     // Überläuft der Slider? (vor dem Klonen messen)
     const overflow = carousel.scrollWidth - carousel.clientWidth > 4;
@@ -505,6 +509,12 @@ const { carousel = false } = Astro.props;
       ?.addEventListener("click", () =>
         carousel.scrollBy({ left: stepWidth(), behavior: "smooth" })
       );
+  }
+  };
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(initCarousel, { timeout: 900 });
+  } else {
+    setTimeout(initCarousel, 200);
   }
 
   // ---------- Lightbox ----------

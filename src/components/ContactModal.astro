@@ -24,23 +24,25 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
         </div>
       </div>
       <p>Erzähl uns kurz, worum es geht, wir melden uns innert 24 Stunden.</p>
-      <form class="cmodal-form" data-cmodal-submit>
+      <form class="cmodal-form" data-cmodal-submit
+        toolname="erstgespraech_anfrage"
+        tooldescription="Fordert ein kostenloses Erstgespräch mit der Uftritt GmbH an.">
         <p class="cmodal-hp" hidden aria-hidden="true">
-          <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." /></label>
         </p>
         <label class="cmodal-label">
           Name
-          <input class="cmodal-input" type="text" name="name" required autocomplete="name" />
+          <input class="cmodal-input" type="text" name="name" required autocomplete="name" toolparamdescription="Vollständiger Name der anfragenden Person." />
         </label>
         <label class="cmodal-label">
           E-Mail
-          <input class="cmodal-input" type="email" name="email" required autocomplete="email" />
+          <input class="cmodal-input" type="email" name="email" required autocomplete="email" toolparamdescription="E-Mail-Adresse für die Antwort." />
         </label>
         <label class="cmodal-label">
           Worum geht es?
-          <textarea class="cmodal-input" name="nachricht" rows="3" required></textarea>
+          <textarea class="cmodal-input" name="nachricht" rows="3" required toolparamdescription="Worum es geht, zum Beispiel Website, Logo, Video oder KI-Projekt."></textarea>
         </label>
-        <input type="hidden" name="f_ts" value="" />
+        <input type="hidden" name="f_ts" value="" toolparamdescription="Internes Zeitstempelfeld zum Schutz vor Spam. Nicht verändern." />
         {TURNSTILE_SITEKEY !== "" && (
           <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
         )}
@@ -177,7 +179,6 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
         cmodal.querySelector<HTMLElement>("[data-cmodal-form]")!.hidden = true;
         cmodal.querySelector<HTMLElement>("[data-cmodal-done]")!.hidden = false;
         (window as any)._paq?.push(["trackEvent", "Lead", "Erstgespräch gesendet"]);
-        (window as any).oaiq?.("measure", "lead_created", { type: "customer_action" });
         window.setTimeout(closeModal, 3500);
       } catch {
         (window as any).turnstile?.reset();

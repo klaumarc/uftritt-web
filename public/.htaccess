@@ -164,10 +164,11 @@ SetEnvIf Host "mklkreativ\.ch$" UFTRITT_NOINDEX=1
   #      auskommentieren und die "scharfe" Zeile aktivieren.
   # ============================================================
   # Report-Only wurde getestet (keine Verstösse) -> jetzt scharf geschaltet.
-  # 2026-11-15: Turnstile (challenges.cloudflare.com) und oaiq-Pixel
-  # (bzrcdn.openai.com) ergänzt, beide liefen sonst in die CSP-Sperre.
+  # 2026-11-15: Turnstile (challenges.cloudflare.com) ergänzt.
+  # 2026-12-02: oaiq-Pixel (bzrcdn.openai.com) wieder entfernt — ChatGPT-Ads-
+  # Kampagne eingestellt, Pixel aus Layout.astro geflogen.
   # Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.mklkreativ.ch; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tiles.openfreemap.org https://analytics.mklkreativ.ch; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://router.project-osrm.org https://analytics.mklkreativ.ch; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.mklkreativ.ch https://challenges.cloudflare.com https://bzrcdn.openai.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tiles.openfreemap.org https://analytics.mklkreativ.ch; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://router.project-osrm.org https://analytics.mklkreativ.ch https://challenges.cloudflare.com https://*.openai.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.mklkreativ.ch https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tiles.openfreemap.org https://analytics.mklkreativ.ch; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://router.project-osrm.org https://analytics.mklkreativ.ch https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
 </IfModule>
 
 # ============================================================

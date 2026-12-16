@@ -119,6 +119,22 @@
     480,
     960
   ],
+  "/news/100pro-openair-auftritt-2026-2.jpg": [
+    480,
+    960
+  ],
+  "/news/100pro-openair-auftritt-2026-3.jpg": [
+    480,
+    960
+  ],
+  "/news/100pro-openair-auftritt-2026-4.jpg": [
+    480,
+    960
+  ],
+  "/news/100pro-openair-auftritt-2026.jpg": [
+    480,
+    960
+  ],
   "/news/architekturmacher.jpg": [
     480,
     960
@@ -184,6 +200,10 @@
     960
   ],
   "/news/gruendung.jpg": [
+    480,
+    960
+  ],
+  "/news/gueti-frag-10-minuten-website.jpg": [
     480,
     960
   ],
@@ -1250,34 +1270,50 @@
     1440
   ],
   "/team/christian-angst-portrait.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/jeffrey-meier-portrait-lightbox.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/jeffrey-meier-portrait.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/marcel-klausberger-portrait-lightbox.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/marcel-klausberger-portrait.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/sam-urech-portrait.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/sarah-link-portrait-lightbox.jpg": [
+    240,
+    320,
     480,
     960
   ],
   "/team/sarah-link-portrait.jpg": [
+    240,
+    320,
     480,
     960
   ]

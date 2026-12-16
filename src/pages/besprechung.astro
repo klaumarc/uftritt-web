@@ -50,11 +50,13 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
           name="besprechung"
           method="POST"
           action="/besprechung.php"
+          toolname="besprechung_anfragen"
+          tooldescription="Fragt eine kostenlose Besprechung der eigenen Website oder eines Kommunikationsprojekts bei der Uftritt GmbH an."
           data-reveal
         >
           {/* Spam-Honeypot: für Menschen unsichtbar, Bots füllen es aus */}
           <p class="hp-field" hidden aria-hidden="true">
-            <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." /></label>
           </p>
           <p class="besprechung-error" id="besprechung-error" role="alert" hidden>
             Da ist leider etwas schiefgelaufen. Bitte prüfe deine Angaben, oder
@@ -62,29 +64,29 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
           </p>
           <label>
             <span>Name</span>
-            <input type="text" name="name" required autocomplete="name" />
+            <input type="text" name="name" required autocomplete="name" toolparamdescription="Vollständiger Name der anfragenden Person." />
           </label>
           <label>
             <span>E-Mail</span>
-            <input type="email" name="email" required autocomplete="email" />
+            <input type="email" name="email" required autocomplete="email" toolparamdescription="E-Mail-Adresse für die Antwort." />
           </label>
           <label>
             <span>Telefon (für die Besprechung, optional)</span>
-            <input type="tel" name="telefon" autocomplete="tel" />
+            <input type="tel" name="telefon" autocomplete="tel" toolparamdescription="Telefonnummer für die Besprechung, optional." />
           </label>
           <label>
             <span>Wann passt es dir gut?</span>
-            <input type="text" name="wunschzeiten" required placeholder="z. B. Di oder Do am Nachmittag" />
+            <input type="text" name="wunschzeiten" required placeholder="z. B. Di oder Do am Nachmittag" toolparamdescription="Bevorzugte Zeiten für die Besprechung, zum Beispiel Di oder Do am Nachmittag." />
           </label>
           <label>
             <span>Deine Website (falls schon geprüft)</span>
-            <input type="text" name="website" id="besprechung-website" placeholder="www.deine-firma.ch" />
+            <input type="text" name="website" id="besprechung-website" placeholder="www.deine-firma.ch" toolparamdescription="Adresse der eigenen Website, falls schon vorhanden oder geprüft. Optional." />
           </label>
           <label>
             <span>Bemerkung (optional)</span>
-            <textarea name="bemerkung" rows="3"></textarea>
+            <textarea name="bemerkung" rows="3" toolparamdescription="Bemerkungen oder Fragen zur Besprechung. Optional."></textarea>
           </label>
-          <input type="hidden" name="f_ts" value="" />
+          <input type="hidden" name="f_ts" value="" toolparamdescription="Internes Zeitstempelfeld zum Schutz vor Spam. Nicht verändern." />
           {TURNSTILE_SITEKEY !== "" && (
             <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
           )}

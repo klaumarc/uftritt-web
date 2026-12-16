@@ -1,0 +1,33 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:uftritt.ch:site:kommunikationsagentur",
+      "displayName": "Uftritt GmbH, Kommunikationsagentur Zürcher Oberland",
+      "type": "application/ai-catalog+json",
+      "url": "https://www.uftritt.ch/",
+      "description": "Website der Uftritt GmbH: Webdesign, Grafikdesign, Videoproduktion, App-Entwicklung, KI-Lösungen und Marketingbegleitung für KMU im Zürcher Oberland (Schweiz).",
+      "capabilities": [
+        "Kontaktformular",
+        "ErstgespraechAnfrage",
+        "RueckrufAnfrage",
+        "WebsiteCheckTool"
+      ],
+      "tags": [
+        "webdesign",
+        "grafikdesign",
+        "videoproduktion",
+        "app-entwicklung",
+        "ki-loesungen",
+        "kmu",
+        "zuercher-oberland"
+      ],
+      "representativeQueries": [
+        "Webdesign-Agentur im Zürcher Oberland finden",
+        "Angebot für eine neue Firmenwebsite anfragen",
+        "Kostenloses Erstgespräch mit der Uftritt GmbH vereinbaren"
+      ],
+      "updatedAt": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

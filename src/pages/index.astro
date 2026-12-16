@@ -61,22 +61,26 @@ const disciplines = [
     <div class="container hero-inner">
       <div class="hero-text">
         <h1
-          data-reveal
+          data-reveal-hero
           class="hero-h1"
           aria-label="Wir machen Marken wirkungsvoll, glaubwürdig, dynamisch, schlagkräftig und konstant"
         >
           Wir machen Marken<br />
           <span class="rotator" aria-hidden="true">
             <span class="rotator-word fx-impact is-active">wirkungsvoll</span>
+            <span class="rotator-word fx-calm">glaubwürdig</span>
+            <span class="rotator-word fx-dynamic">dynamisch</span>
+            <span class="rotator-word fx-punch">schlagkräftig</span>
+            <span class="rotator-word fx-constant">konstant</span>
           </span>
         </h1>
-        <p class="hero-lead" data-reveal style="--reveal-delay:120ms">
+        <p class="hero-lead" data-reveal-hero style="--reveal-delay:120ms">
           Als Agentur für Kommunikation entwickeln wir zusammen mit dir
           Strategien und visuelle Konzepte, die deine DNA spürbar machen und
           dein Projekt auf eine neue Ebene bringen. Weil dein Auftritt Eindruck
           machen soll.
         </p>
-        <div class="hero-actions" data-reveal style="--reveal-delay:240ms">
+        <div class="hero-actions" data-reveal-hero style="--reveal-delay:240ms">
           <Button href="/agentur/" variant="blue">Lern eus känne</Button>
           <Button href="/projekte/" variant="text">Alli Projekt aluege</Button>
         </div>
@@ -97,7 +101,9 @@ const disciplines = [
             Gratis und ohne Anmeldung.
           </p>
         </div>
-        <form class="wcheck-form" action="/website-check/" method="get">
+        <form class="wcheck-form" action="/website-check/" method="get"
+          toolname="website_check_starten"
+          tooldescription="Startet den kostenlosen Website-Check der Uftritt GmbH für eine URL und öffnet die Check-Seite.">
           <label class="sr-only" for="wcheck-url">Deine Website-Adresse</label>
           <input
             id="wcheck-url"
@@ -107,6 +113,7 @@ const disciplines = [
             autocomplete="url"
             placeholder="www.deine-firma.ch"
             required
+            toolparamdescription="Adresse der zu prüfenden Website, zum Beispiel www.deine-firma.ch."
           />
           <button type="submit">Jetzt prüfen</button>
         </form>
@@ -272,19 +279,10 @@ const disciplines = [
 (() => {
   const rotator = document.querySelector(".rotator");
   if (!rotator) return;
-  // Woerter erst per JS einsetzen — im HTML steht nur das erste Wort,
-  // damit die H1 fuer Crawler sauber bleibt (SEO).
-  const WORDS = [
-    ["wirkungsvoll", "fx-impact"],
-    ["glaubwürdig", "fx-calm"],
-    ["dynamisch", "fx-dynamic"],
-    ["schlagkräftig", "fx-punch"],
-    ["konstant", "fx-constant"],
-  ];
-  rotator.innerHTML = WORDS.map(
-    (w, idx) =>
-      `<span class="rotator-word ${w[1]}${idx === 0 ? " is-active" : ""}">${w[0]}</span>`
-  ).join("");
+  // Alle Woerter stehen statisch im HTML (kein DOM-Eingriff beim Laden):
+  // ein nachtraegliches Einfuegen wuerde die H1 neu rendern und den LCP
+  // auf den Script-Zeitpunkt verschieben (Befund 2026-12-02). Das Skript
+  // uebernimmt nur noch das Rotieren.
   const words = Array.from(rotator.querySelectorAll(".rotator-word"));
   if (words.length < 2) return;
 
@@ -314,7 +312,11 @@ const disciplines = [
 
 <script is:inline>
 (() => {
+  // Init erst nach 'load': das Aufbauen von Styles/Bar/Listenern kostet CPU genau
+  // im LCP-Fenster (Befund 2026-12-02). Auf die Funktion aendert das nichts, die
+  // Bar taucht einen Wimpernschlag spaeter auf.
   if (window.__uftrittShimeji) return; window.__uftrittShimeji = true;
+  const boot = () => {
 
   const ICON = "/img/icons/";
   const CHARS = [
@@ -377,6 +379,14 @@ const disciplines = [
 
   const figs = [];
 
+  // Viewport-Masse gecacht statt innerWidth/innerHeight bei jedem Frame zu lesen:
+  // Layout-Reads nach Style-Aenderungen erzwingen synchrones Layout (PSI
+  // Forced-Reflow, 156ms auf Mobile, 2026-12-02). Gelesen wird beim ersten
+  // Spawn (per User-Klick, Layout ist dann sauber) und bei resize.
+  let vw = 0, vh = 0;
+  const measureViewport = () => { vw = window.innerWidth; vh = window.innerHeight; };
+  window.addEventListener("resize", measureViewport);
+
   class Shimeji {
     constructor(char){
       this.size = 58;
@@ -396,7 +406,8 @@ const disciplines = [
       this.el.appendChild(this.bubble);
       document.body.appendChild(this.el);
 
-      this.x = rnd(40, innerWidth-80);
+      if (!vw) measureViewport();
+      this.x = rnd(40, vw-80);
       this.y = -60; this.vx = 0; this.vy = 0;
       this.face = Math.random()<0.5 ? -1 : 1;
       this.phase = Math.random()*10; this.rot = 0;
@@ -423,7 +434,7 @@ const disciplines = [
       this.el.addEventListener("pointermove", this._move); window.addEventListener("pointerup", this._up);
     }
     update(){
-      const groundY = innerHeight - this.size, maxX = innerWidth - this.size;
+      const groundY = vh - this.size, maxX = vw - this.size;
       if(this.dragging){ this.rot=Math.max(-25,Math.min(25,this.vx*1.5)); this.draw(); return; }
       switch(this.state){
         case "walk": { this.x+=this.vx; this.phase+=0.25;
@@ -534,7 +545,9 @@ const disciplines = [
   });
 
   // Mobile: gleicher Scroll-Hide-Effekt wie der Menü-Balken (runter = weg, hoch = zurück)
-  let lastY = window.scrollY, ticking = false;
+  // Kein window.scrollY beim Init lesen (erzwingt Layout nach den DOM-Mutationen
+  // oben); 0 reicht, der erste Scroll-Event liefert den echten Wert nach.
+  let lastY = 0, ticking = false;
   function onScroll(){
     const y = window.scrollY;
     if (matchMedia("(max-width:720px)").matches){
@@ -548,6 +561,9 @@ const disciplines = [
   window.addEventListener("scroll", () => { if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, { passive:true });
 
   (function loop(){ for(const f of figs) f.update(); requestAnimationFrame(loop); })();
+  };
+  if (document.readyState === "complete") boot();
+  else window.addEventListener("load", boot);
 })();
 </script>
 
@@ -1046,5 +1062,18 @@ const disciplines = [
   @media (prefers-reduced-motion: reduce) {
     .rotator-word.is-active { animation: fx-constant 0.3s linear both; }
     .rotator-word.is-leaving { transform: none; filter: none; }
+  }
+</style>
+
+<style>
+  /* LCP-Fenster entlasten (2026-12-02): Sektionen unter dem Fold rendert der
+     Browser erst, wenn sie in die Naehe des Viewports kommen. Layout, Farben
+     und Animationen bleiben identisch, der Browser spart sich die Arbeit vor
+     dem ersten Paint. Ausnahmen: hero (LCP) und team-section (das Karussell
+     misst scrollWidth/clientWidth und braechte bei uebersprungenem Rendering
+     falsche Werte). */
+  section:not(.hero):not(.team-section) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 780px;
   }
 </style>

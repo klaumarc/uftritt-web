@@ -5,7 +5,16 @@ const { href = "/kontakt" } = Astro.props;
 ---
 
 <a class="floating-cta" href={href} aria-label="Schriib eus, zum Kontakt">
-  <img src="/img/schriib-eus.png" alt="Schriib eus" width="132" height="132" />
+  <!-- 968px-Original (119 KB) nur noch als Fallback; webp-Varianten decken
+       1x-3x ab, dargestellt wird hoechstens 132px (PSI-Befund 2026-12-02) -->
+  <picture>
+    <source
+      type="image/webp"
+      srcset="/img/schriib-eus-264.webp 264w, /img/schriib-eus-400.webp 400w"
+      sizes="132px"
+    />
+    <img src="/img/schriib-eus.png" alt="Schriib eus" width="132" height="132" decoding="async" />
+  </picture>
 </a>
 
 <style>
@@ -16,6 +25,9 @@ const { href = "/kontakt" } = Astro.props;
     z-index: 90;
     width: clamp(92px, 11vw, 132px);
     aspect-ratio: 1;
+  }
+  .floating-cta picture {
+    display: contents;
   }
   .floating-cta img {
     width: 100%;

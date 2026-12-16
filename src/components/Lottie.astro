@@ -40,12 +40,31 @@ const {
   // (früher als Standbild-Frames direkt im JSON; jetzt zentral im Player).
   const HOLD_MS = 1400;
 
+  // Lottie-Lib SOFORT beim Script-Start laden (nicht erst, wenn ein Element
+  // sichtbar wird): sonst entsteht eine Wasserfall-Kette HTML -> Island ->
+  // lottie.js -> logo.json (PSI: ~2s kritischer Pfad auf Mobile, 2026-12-02).
   let lottiePromise: Promise<any> | null = null;
   const getLottie = () => {
     if (!lottiePromise) {
       lottiePromise = import("lottie-web").then((m) => m.default);
     }
     return lottiePromise;
+  };
+  getLottie();
+
+  // Animations-JSON parallel zur Lib fetchen (statt path: nach dem Lib-Import),
+  // dadurch laufen beide Downloads gleichzeitig. Bei Fetch-Fehler Fallback auf path.
+  const jsonCache: Record<string, Promise<any>> = {};
+  const getJson = (src: string) => {
+    if (!jsonCache[src]) {
+      jsonCache[src] = fetch(src)
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json();
+        })
+        .catch(() => null);
+    }
+    return jsonCache[src];
   };
 
   // Gruppen-Sequencer: spielt immer genau ein Lottie der Gruppe, dann das nächste,
@@ -88,7 +107,8 @@ const {
   async function init(el: HTMLElement) {
     if (el.dataset.lottieInit) return;
     el.dataset.lottieInit = "1";
-    const lottie = await getLottie();
+    const src = el.dataset.lottie!;
+    const [lottie, data] = await Promise.all([getLottie(), getJson(src)]);
     const hover = el.dataset.hover === "true";
     const group = el.dataset.group;
     const wantsLoop = el.dataset.loop === "true";
@@ -98,7 +118,7 @@ const {
       loop: false, // Loop übernehmen wir selbst -> Pause am Ende möglich
       autoplay:
         el.dataset.autoplay === "true" && !hover && !group && !prefersReduced,
-      path: el.dataset.lottie,
+      ...(data ? { animationData: data } : { path: src }),
     });
 
     if (prefersReduced) {

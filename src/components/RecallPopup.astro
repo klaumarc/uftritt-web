@@ -20,9 +20,11 @@
       </div>
     </div>
     <p>Lass mir kurz deine Telefonnummer oder E-Mail da, unverbindlich.</p>
-    <form class="recall-form" data-recall-submit>
+    <form class="recall-form" data-recall-submit
+      toolname="rueckruf_anfordern"
+      tooldescription="Fordert einen Rückruf oder eine Kontaktaufnahme durch die Uftritt GmbH an.">
       <p class="recall-hp" hidden aria-hidden="true">
-        <label>Bitte leer lassen: <input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label>Bitte leer lassen: <input name="website" tabindex="-1" autocomplete="off" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." /></label>
       </p>
       <input
         class="recall-input"
@@ -32,6 +34,7 @@
         placeholder="Telefon oder E-Mail"
         aria-label="Telefon oder E-Mail"
         autocomplete="tel"
+        toolparamdescription="Telefonnummer oder E-Mail-Adresse, unter der Uftritt dich erreichen kann."
       />
       <button class="recall-btn" type="submit">Ja, bitte</button>
     </form>
@@ -92,7 +95,6 @@
         el.querySelector<HTMLElement>("[data-recall-form]")!.hidden = true;
         el.querySelector<HTMLElement>("[data-recall-done]")!.hidden = false;
         (window as any)._paq?.push(["trackEvent", "Lead", "Rückruf gesendet"]);
-        (window as any).oaiq?.("measure", "lead_created", { type: "customer_action" });
         sessionStorage.setItem(KEY, "1");
         window.setTimeout(close, 3500);
       } catch {

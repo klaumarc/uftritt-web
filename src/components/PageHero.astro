@@ -28,13 +28,13 @@ const { eyebrow, title, lead, compact = false, tall = false, light = false, lott
   <div class="container page-hero-inner">
     <div class="page-hero-text">
       <slot name="hero-top" />
-      {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
-      <h1 data-reveal>
+      {eyebrow && <span class="eyebrow" data-reveal-hero>{eyebrow}</span>}
+      <h1 data-reveal-hero>
         {title.split("\n").map((line, i) => (
           <>{i > 0 && <br />}{line}</>
         ))}
       </h1>
-      {lead && <p class="page-hero-lead" data-reveal>{lead}</p>}
+      {lead && <p class="page-hero-lead" data-reveal-hero>{lead}</p>}
       <slot name="hero-extra" />
     </div>
     {

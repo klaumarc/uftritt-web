@@ -47,14 +47,16 @@ const { ctaHref = "/durchstarten/", showCta = true } = Astro.props;
           <div class="sp-prize sp-hidden" id="spPrize">
             <p class="sp-prize-title">🎉 Gewonnen!</p>
             <p class="sp-prize-sub">Du hast die 10 000 geknackt. Wähle deinen Preis, Abholung in Saland, bei einem Kaffee oder beim nächsten Besuch.</p>
-            <form id="spPrizeForm" novalidate>
+            <form id="spPrizeForm" novalidate
+              toolname="gewinn_einloesen"
+              tooldescription="Löst den im Uftritt Raketen-Spiel gewonnenen Preis (Tasse oder Stift) ein. Abholung in Saland oder beim nächsten Besuch.">
               <div class="sp-prize-choice">
-                <label><input type="radio" name="preis" value="tasse" checked /><span>☕ Tasse</span></label>
-                <label><input type="radio" name="preis" value="stift" /><span>🖊️ Stift</span></label>
+                <label><input type="radio" name="preis" value="tasse" checked toolparamdescription="Gewählter Preis: Tasse." /><span>☕ Tasse</span></label>
+                <label><input type="radio" name="preis" value="stift" toolparamdescription="Gewählter Preis: Stift." /><span>🖊️ Stift</span></label>
               </div>
-              <input type="text" name="name" placeholder="Dein Name" required maxlength="100" autocomplete="name" />
-              <input type="email" name="email" placeholder="deine@email.ch" required autocomplete="email" />
-              <input type="text" name="bot-field" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <input type="text" name="name" placeholder="Dein Name" required maxlength="100" autocomplete="name" toolparamdescription="Name für die Preis-Abwicklung." />
+              <input type="email" name="email" placeholder="deine@email.ch" required autocomplete="email" toolparamdescription="E-Mail-Adresse für die Preis-Abwicklung." />
+              <input type="text" name="bot-field" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." />
               <button type="submit" class="sp-btn" id="spPrizeBtn">Preis sichern</button>
               <p class="sp-prize-legal">Ein Preis pro Person. Deine Angaben verwenden wir nur für die Preis-Abwicklung (<a href="/datenschutz/">Datenschutz</a>).</p>
               <p class="sp-prize-msg" id="spPrizeMsg" role="status"></p>

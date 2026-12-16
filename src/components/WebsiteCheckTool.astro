@@ -8,10 +8,12 @@
 
 <div class="wct" id="wct">
   {/* Schritt 1: URL-Eingabe */}
-  <form class="wct-form" id="wct-form" action="/api/roast.php" method="POST">
+  <form class="wct-form" id="wct-form" action="/api/roast.php" method="POST"
+    toolname="website_check_analyse"
+    tooldescription="Analysiert eine Website mit dem Website-Check der Uftritt GmbH und zeigt einen Report mit über 45 Kriterien. Zwei Gratis-Checks pro Tag und IP, Vollreport kostenpflichtig.">
     {/* Spam-Honeypot: für Menschen unsichtbar, Bots füllen es aus */}
     <p class="hp-field" hidden aria-hidden="true">
-      <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." /></label>
     </p>
     <label class="wct-label" for="wct-url">Deine Website-Adresse</label>
     <div class="wct-inputrow">
@@ -23,6 +25,7 @@
         autocomplete="url"
         placeholder="www.deine-firma.ch"
         required
+        toolparamdescription="Adresse der zu prüfenden Website, zum Beispiel www.deine-firma.ch."
       />
       <button type="submit" class="wct-submit" id="wct-submit">
         <span class="wct-arrow" aria-hidden="true"><i></i></span>

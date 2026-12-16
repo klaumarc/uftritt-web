@@ -34,11 +34,13 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
         name="kontakt"
         method="POST"
         action="/kontakt.php"
+        toolname="kontakt_anfrage"
+        tooldescription="Sendet eine Kontaktanfrage mit Name, E-Mail und Nachricht an die Uftritt GmbH."
         data-reveal
       >
         {/* Spam-Honeypot: für Menschen unsichtbar, Bots füllen es aus */}
         <p class="hp-field" hidden aria-hidden="true">
-          <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          <label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" toolparamdescription="Internes Prüffeld gegen Spam. Immer leer lassen." /></label>
         </p>
         <p class="kontakt-error" id="kontakt-error" role="alert" hidden>
           Da ist leider etwas schiefgelaufen. Bitte prüfe deine Angaben, oder
@@ -46,17 +48,17 @@ import { TURNSTILE_SITEKEY } from "../data/turnstile";
         </p>
         <label>
           <span>Name</span>
-          <input type="text" name="name" required />
+          <input type="text" name="name" required toolparamdescription="Vollständiger Name der anfragenden Person." />
         </label>
         <label>
           <span>E-Mail</span>
-          <input type="email" name="email" required />
+          <input type="email" name="email" required toolparamdescription="E-Mail-Adresse für die Antwort." />
         </label>
         <label>
           <span>Worum geht's?</span>
-          <textarea name="nachricht" rows="5" required></textarea>
+          <textarea name="nachricht" rows="5" required toolparamdescription="Die Nachricht oder Projektanfrage."></textarea>
         </label>
-        <input type="hidden" name="f_ts" value="" />
+        <input type="hidden" name="f_ts" value="" toolparamdescription="Internes Zeitstempelfeld zum Schutz vor Spam. Nicht verändern." />
         {TURNSTILE_SITEKEY !== "" && (
           <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
         )}

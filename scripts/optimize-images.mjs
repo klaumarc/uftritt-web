@@ -43,6 +43,9 @@ const SRC_DIRS = ["projekte", "team", "kunden", "news"].map((d) =>
 const MANIFEST = path.join(ROOT, "src", "data", "imgVariants.json");
 
 const WIDTHS_BASE = [480, 960]; // alle Bilder (Karten/Grids)
+// team-Portraits werden klein dargestellt (Grid/Karussell ~220-380 CSS-Pixel):
+// zusaetzliche kleine Varianten (PSI-Befund Bildauslieferung, 2026-12-02)
+const WIDTHS_TEAM = [240, 320, 480, 960];
 const WIDTH_GALLERY = 1440; // zusaetzlich fuer projekte-Unterordner-Bilder (grosse Galerie/Story)
 const QUALITY = 78;
 const FORCE = process.argv.includes("--force");
@@ -76,7 +79,12 @@ for (const [i, file] of files.entries()) {
   const inSubdir =
     file.startsWith(projekteRoot + path.sep) &&
     path.dirname(path.relative(projekteRoot, file)) !== ".";
-  const targets = inSubdir ? [...WIDTHS_BASE, WIDTH_GALLERY] : WIDTHS_BASE;
+  const inTeam = file.startsWith(path.join(ROOT, "public", "team") + path.sep);
+  const targets = inTeam
+    ? WIDTHS_TEAM
+    : inSubdir
+      ? [...WIDTHS_BASE, WIDTH_GALLERY]
+      : WIDTHS_BASE;
 
   const img = sharp(file);
   const meta = await img.metadata();

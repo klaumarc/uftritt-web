@@ -192,12 +192,24 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* WebMCP Origin Trial (Chrome 149+): aktiviert die Tool-Registrierung unserer
+        Formulare fuer KI-Agenten in echten Browsern. Token gilt nur fuer
+        https://www.uftritt.ch, auf Staging/anderen Origins wirkungslos.
+        Ablaufdatum Token: 1806364800. */}
+    <meta http-equiv="origin-trial" content="Ajr0356ZDL3rUZ9G0sFKEdEjrkW1QAicKE8XfRNU1il9DC3pkMHrZcQmUOClD5ZrMjB0iAyxls9jC3s7edTy2goAAABOeyJvcmlnaW4iOiJodHRwczovL3d3dy51ZnRyaXR0LmNoOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href="/fonts/rationaltext-black-webfont.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/rationaltext-book-webfont.woff2" as="font" type="font/woff2" crossorigin />
+    {/* ARD-Manifest (Agentic Resource Discovery): macht die Site fuer KI-Agenten
+        auffindbar; Kopie liegt auch als /.well-known/ai-catalog.json (Legacy-Pfad). */}
+    <link rel="ard" href="/.well-known/ard.json" />
+    <!-- Preload der drei ueberall genutzten Schnitte (Fliesstext 500, UI 600, Headlines 700).
+         Vorher wurden black(900)+book(400) preloadet, die above the fold kaum vorkommen,
+         waehrend die kritischen Schnitte spaet nachkamen (PSI-Befund 2026-12-02). -->
+    <link rel="preload" href="/fonts/rationaltext-medium-webfont.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rationaltext-semibold-webfont.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rationaltext-bold-webfont.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="144x144" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -235,27 +247,6 @@ const jsonLd = {
       }
     </script>
     <!-- End Matomo Code -->
-
-    <!-- OpenAI Ads Measurement Pixel (Conversion-Messung ChatGPT-Ads, 2026-09; laedt NUR auf uftritt.ch, nicht auf Staging/localhost) -->
-    <script is:inline>
-      if (/^(www\.)?uftritt\.ch$/.test(location.hostname)) {
-        (function (w, d, s, u) {
-          if (w.oaiq) return;
-          var q = function () {
-            q.q.push(arguments);
-          };
-          q.q = [];
-          w.oaiq = q;
-          var js = d.createElement(s);
-          js.async = true;
-          js.src = u;
-          var f = d.getElementsByTagName(s)[0];
-          f.parentNode.insertBefore(js, f);
-        })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-        oaiq("init", { pixelId: "5K3w6cYn1TEsXME4g5WU4Q" });
-      }
-    </script>
-    <!-- End OpenAI Ads Pixel -->
   </head>
   <body>
     <Header />
@@ -268,8 +259,11 @@ const jsonLd = {
     <ContactModal />
     <GamePromo />
 
-    <script>
-      // Sanftes Einblenden beim Scrollen, respektiert reduced-motion
+    <script is:inline>
+      // Sanftes Einblenden beim Scrollen, respektiert reduced-motion.
+      // is:inline (statt gebundeltem Modul), damit is-visible VOR dem ersten
+      // Paint gesetzt wird: sonst wartet der Hero-Inhalt (LCP-Element!) auf die
+      // Modul-Ausfuehrung und der LCP verspaetet sich massiv (PSI-Befund 2026-12-02).
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
