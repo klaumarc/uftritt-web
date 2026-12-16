@@ -80,6 +80,20 @@ else
   : > "$DELS"
 fi
 
+# Gehashte _astro-Assets NIE loeschen: sie sind immutable und content-
+# addressiert, Waisen kosten nur Plattenplatz. Hintergrund (Icon-Ausfall
+# 10.-16.12.2026): Es deployen ZWEI Maschinen auf dasselbe Ziel (Laptop aus
+# der Arbeitskopie, srv1-News aus origin/main), jede mit eigenem Manifest.
+# Der Laptop-Deploy vom 02.12. loeschte Lottie...B_gl2cD_.js als "nicht mehr
+# im Build", srv1s Manifest hielt es fuer vorhanden und lud am 10.12. nur das
+# darauf zeigende HTML hoch -> Player 404, keine Icons mehr.
+if [ -s "$DELS" ]; then
+  grep -v '^\./_astro/' "$DELS" > "$DELS.keep" || true
+  SKIPPED=$(($(grep -c . "$DELS" || true) - $(grep -c . "$DELS.keep" || true)))
+  [ "$SKIPPED" -gt 0 ] && echo "==> $SKIPPED _astro-Asset(s) bleiben bewusst liegen (immutable)"
+  mv "$DELS.keep" "$DELS"
+fi
+
 UP_N=$(grep -c . "$UPLOAD" || true)
 DEL_N=$(grep -c . "$DELS" || true)
 echo "==> $UP_N Datei(en) hochladen, $DEL_N loeschen"
@@ -111,6 +125,35 @@ while IFS= read -r f; do
   curl -s -S --connect-timeout 25 --max-time 60 \
        --user "$USER:$PW" -Q "DELE /$FTP_DIR/$rel" "ftp://$HOST/" >/dev/null 2>&1 || true
 done < "$DELS"
+
+# Selbstheilung: alle /_astro/-Referenzen aus dem gebauten HTML per HTTP-HEAD
+# gegen die Live-Site pruefen und Fehlendes nachladen (auch bei "0 Uploads",
+# z. B. wenn ein zweiter Deployer das HTML ausgetauscht hat, siehe oben).
+# FTP-Listing kommt nicht infrage (killt die Verbindung), HTTP reicht.
+SITE_URL="${SITE_URL:-}"
+if [ -z "$SITE_URL" ]; then
+  case "$FTP_DIR" in
+    uftritt.ch-neu)        SITE_URL="https://www.uftritt.ch" ;;
+    uftritt.mklkreativ.ch) SITE_URL="https://uftritt.mklkreativ.ch" ;;
+  esac
+fi
+if [ -n "$SITE_URL" ]; then
+  echo "==> HTTP-Verifikation der _astro-Assets ($SITE_URL)"
+  MISS=0
+  while IFS= read -r a; do
+    [ -f "$DIST$a" ] || continue
+    code=$(curl -s -o /dev/null -w "%{http_code}" --head \
+             --connect-timeout 10 --max-time 30 "$SITE_URL$a" || echo 000)
+    if [ "$code" != "200" ]; then
+      echo "  fehlt (HTTP $code): $a - lade nach"
+      curl -s -S --ftp-create-dirs --connect-timeout 25 --max-time 300 \
+           --user "$USER:$PW" -T "$DIST$a" "ftp://$HOST/$FTP_DIR$a" \
+        || { echo "FEHLER beim Nachladen: $a"; exit 1; }
+      MISS=$((MISS+1))
+    fi
+  done < <(grep -rhoE '/_astro/[A-Za-z0-9._-]+' "$DIST" --include='*.html' | sort -u)
+  echo "==> Verifikation fertig, $MISS Asset(s) nachgeladen."
+fi
 
 cp "$NEW" "$MANIFEST"
 echo "==> Fertig. Ziel: ftp://$HOST/$FTP_DIR/"
