@@ -173,6 +173,18 @@ Nützliche Varianten:
 - `bash scripts/deploy.sh --seed` setzt nur die lokale Prüfsummen-Datei,
   ohne hochzuladen (Sonderfall: Server entspricht bereits dem Build).
 
+**Zwei Deployer, eine Regel:** Neben diesem Laptop deployt auch srv1 auf
+uftritt.ch, und zwar bei jedem News-Artikel des Social-Publishers, strikt aus
+`origin/main`. Darum gilt: Wer lokal produktiv deployt, committed und pusht
+danach umgehend, sonst wirft der nächste News-Deploy das Design auf den
+letzten Git-Stand zurück. Schutz im Skript (seit 2026-12-16, nach dem
+Icon-Ausfall vom 10.12.): Gehashte `_astro`-Assets werden nie gelöscht
+(sind content-addressiert, Waisen schaden nicht), und nach jedem Lauf
+prüft eine HTTP-Verifikation alle im HTML referenzierten `_astro`-Assets
+gegen die Live-Seite und lädt Fehlendes nach. Damit heilt sich ein
+auseinandergelaufener Server-Stand beim nächsten Deploy von selbst, egal
+von welcher Maschine er kommt.
+
 Technik-Hintergrund kurz: Der Server ist `janus.kreativmedia.ch`, FTP-User
 `uftritt_1988`. Produktion heisst beim Upload `uftritt.ch-neu` (so heisst
 der Ordner, aus dem uftritt.ch seit dem Launch 2026-08-14 ausgeliefert
