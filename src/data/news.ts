@@ -14,6 +14,18 @@ export interface NewsItem {
 // Reihenfolge: neueste zuerst. Nur Originaltexte, keine KI-Platzhalter.
 export const news: NewsItem[] = [
   {
+    title: "Das ist Sarah",
+    slug: "das-ist-sarah",
+    category: "Agentur",
+    date: "Dezember 2026",
+    image: "/news/das-ist-sarah.jpg",
+    excerpt:
+      "Ab dem neuen Jahr verstärkt Sarah Link offiziell unser Uftritt-Team: Als Redaktorin des von uns gestalteten Magazins SAM focus verantwortet sie den roten...",
+    body: [
+      "Ab dem neuen Jahr verstärkt Sarah Link offiziell unser Uftritt-Team: Als Redaktorin des von uns gestalteten Magazins SAM focus verantwortet sie den roten Faden – von der Themenkonzeption über die redaktionelle Gestaltung und Koordination bis hin zum Gut zum Druck.",
+    ],
+  },
+  {
     title: "EHC Wetzikon, Website",
     slug: "ehc-wetzikon-website",
     category: "Agentur",
