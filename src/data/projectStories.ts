@@ -506,34 +506,6 @@ export const projectStories: Record<string, ProjectStory> = {
       },
     ],
   },
-  "sos-concept": {
-    intro: [
-      "Die SOS Concept GmbH berät, plant und begleitet Sicherheitslösungen für Gebäude: von der Analyse über die Projektierung bis zur Fachbauleitung. Das Besondere: SOS Concept arbeitet herstellerunabhängig und damit vollständig objektiv. Für diese Haltung und mehr als 25 Jahre Erfahrung brauchte es einen Auftritt, der Kompetenz und Vertrauen auf den ersten Blick vermittelt.",
-    ],
-    services: ["Logo-Entwicklung", "Corporate Design", "Geschäftsausstattung"],
-    blocks: [
-      { type: "hero", img: "/projekte/sos-concept/hero.jpg", alt: "Logo von SOS Concept: verschlungenes S-Monogramm in Ockergold" },
-      {
-        type: "text",
-        body: [
-          "Für SOS Concept durften wir das Logo und den darauf aufbauenden Auftritt entwickeln. Im Fokus steht eine Bildmarke, die die drei Buchstaben «SOS» zu einem einzigen, verschlungenen S-Monogramm verwebt, gesetzt in einem edlen Ockergold neben dem Schriftzug «CONCEPT» in sachlichem Anthrazit. So entsteht ein Logo, das gleichzeitig hochwertig und unaufgeregt wirkt: passend zu einem Unternehmen, das im Hintergrund für Sicherheit sorgt.",
-        ],
-      },
-      {
-        type: "duo",
-        cells: [
-          { img: "/projekte/sos-concept/briefbogen.jpg", alt: "Briefbogen von SOS Concept" },
-          { img: "/projekte/sos-concept/visitenkarte.jpg", alt: "Visitenkarte von SOS Concept" },
-        ],
-      },
-      {
-        type: "text",
-        body: [
-          "Damit die Marke im Alltag konsequent auftritt, haben wir das Logo bis in die Anwendung durchdekliniert: Briefschaften, Visitenkarte, C5-Couvert und E-Mail-Signatur aus einem Guss. So hat SOS Concept einen Auftritt, der überall gleich souverän wirkt.",
-        ],
-      },
-    ],
-  },
   "youngstars-magazin": {
     intro: [
       "Youngstars International ist eine christliche Non-Profit-Organisation aus St. Gallen, die weltweit Jungschar-Programme aufbaut und Jugendleiterinnen und -leiter ausbildet. Über ihre Partner in vielen Ländern kommen laufend viele spannende Geschichten zusammen. Diese wurden lange Zeit nur in einem digitalen Newsletter weitergegeben, den «Youngstar News», der der Wirkung der Organisation kaum gerecht wurde.",

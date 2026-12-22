@@ -15,7 +15,6 @@ export const projects: Project[] = [
   { title: "Metallfaktur", slug: "metallfaktur", categories: ["Webdesign"], image: "/projekte/metallfaktur.jpg", website: "https://metallfaktur.ch/" },
   { title: "Good Tone Pickups", slug: "goodtone-pickups", categories: ["Webdesign"], image: "/projekte/goodtone-pickups.jpg", website: "https://goodtone-pickups.ch/" },
   { title: "Palimed", slug: "palimed", categories: ["Grafikdesign", "Webdesign"], image: "/projekte/palimed.jpg", website: "https://palimed.ch/" },
-  { title: "SOS Concept", slug: "sos-concept", categories: ["Grafikdesign"], image: "/projekte/sos-concept.jpg" },
   { title: "Youngstars International, Magazin", slug: "youngstars-magazin", categories: ["Magazinbetreuung"], image: "/projekte/youngstars-magazin.jpg" },
   { title: "Gewerbe bewegt 2026, Gewerbeschau Bubikon Wolfhausen", slug: "gewerbe-bewegt", categories: ["Marketingbegleitung", "Videoproduktion", "Grafikdesign", "Webdesign"], image: "/projekte/gewerbe-bewegt.jpg", website: "https://gewerbebewegt.ch/" },
   { title: "Eishockey-Club Wetzikon, Schnittstelle", slug: "ehc-wetzikon-sihf", categories: ["Applikationsentwicklung"], image: "/projekte/ehc-wetzikon-sihf.jpg", website: "https://www.ehcw.ch/" },
